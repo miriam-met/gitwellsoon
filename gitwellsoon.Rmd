@@ -19,8 +19,6 @@ Will complete pushes and pulls, knit, and make sure the rmarkdown document is or
 Jonty- Coding Craftsman
 Will carry out primary analysis. Will assist in all other tasks.
 
-<<<<<<< HEAD
-getting a few reps in practicing pushing and pulling
 =======
 Jamal- Analysis Ace
 Will analyze the data. Will assist in all other tasks
@@ -28,6 +26,7 @@ Will analyze the data. Will assist in all other tasks
 
 # CHUNK 1
 ```{r setup, include=FALSE}
+
 ```
 
 # CHUNK 2
