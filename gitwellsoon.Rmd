@@ -14,15 +14,16 @@ knitr::opts_chunk$set(echo = TRUE)
 Analysis Plan:
 
 Miriam- Github Guru
-Will complete pushes and pulls, knit, and make sure the rmarkdown document is organized. Will assist in all other tasks.
+Will complete pushes and pulls, knit, and make sure the rmarkdown document is organized.
+Will assist in all other tasks.
 
 Jonty- Coding Craftsman
-Will carry out primary analysis. Will assist in all other tasks.
+Will carry out primary analysis.
+Will assist in all other tasks.
 
-=======
 Jamal- Analysis Ace
-Will analyze the data. Will assist in all other tasks
->>>>>>> 1200c6805eea5f8c868005026bb43d2c710a730b
+Will analyze the data.
+Will assist in all other tasks
 
 # CHUNK 1
 ```{r setup, include=FALSE}
