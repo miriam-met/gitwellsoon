@@ -26,8 +26,8 @@ Will analyze the data.
 Will assist in all other tasks
 
 TIMING PLAN
-10 mins: Data Cleaning
-30 mins: Parallel Working
+15 mins: Data Loading and Cleaning
+25 mins: Parallel Working
 15 mins: Collate and Knit
 5 mins: Buffer Time
 
