@@ -61,11 +61,25 @@ colSums(is.na(merged_data))
 
 analysis_variables <- c("Age", "Region", "Belief", "SES5", "PH", "MH")
 population_data <- merged_data[, analysis_variables]
+
+
+population_data[population_data == "Yes"] <- "Y"
+population_data[population_data == "No"] <- "N"
+
+
 ```
 
 # RQ1: Conduct a binomial regression
 # Assess whether individuals with ongoing health issues believe their condition will get worse while waiting for treatment
 ```{r , include=FALSE}
+
+
+fac <- c("Belief", "Region", "PH", "MH", "SES5")
+population_data[fac] <- lapply(population_data[fac], factor)
+
+
+model <- glm(Belief ~ PH + MH + Region + SES5, family = "binomial", data = population_data)
+summary(model)
 
 ```
 
