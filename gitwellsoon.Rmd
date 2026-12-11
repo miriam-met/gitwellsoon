@@ -1,6 +1,6 @@
 ---
 title: "gitwellsoon"
-author: "Miriam"
+author: "gitwellsoon"
 date: "2026-12-11"
 output: html_document
 ---
@@ -12,5 +12,11 @@ knitr::opts_chunk$set(echo = TRUE)
 ## R Markdown
 
 hi lovely team
+<<<<<<< HEAD
 
 sup gang
+=======
+are you doing well this lovely morning
+
+hi i'm sexy 
+>>>>>>> acbc9f71db8e33d9d2fc7a2b71e3b528f0de1c2c
