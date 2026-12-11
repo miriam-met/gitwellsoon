@@ -34,6 +34,12 @@ TIMING PLAN
 # TASK 1. DATA LOADING
 ```{r , include=FALSE}
 class_data<-read.csv("region_z.csv")
+install.packages("readxl")
+library(readxl)
+A<-read_xlsx("A.xlsx")
+B<-read_xlsx("B.xlsx")
+P<-read_xlsx("P.xlsx")
+SE<-read_xlsx("SouthEast.xlsx")
 ```
 
 # TASK 2. DATA CLEANING
