@@ -14,20 +14,20 @@ knitr::opts_chunk$set(echo = TRUE)
 Analysis Plan:
 
 Miriam- Github Guru
-Will complete pushes and pulls, knit, and make sure the rmarkdown document is organized.
+RQ3
 Will assist in all other tasks.
 
 Jonty- Coding Craftsman
-Will carry out primary analysis.
+RQ1
 Will assist in all other tasks.
 
 Jamal- Analysis Ace
-Will analyze the data.
+RQ1
 Will assist in all other tasks
 
 TIMING PLAN
-15 mins: Data Loading and Cleaning
-25 mins: Parallel Working
+20 mins: Data Loading and Cleaning
+20 mins: Parallel Working
 15 mins: Collate and Knit
 5 mins: Buffer Time
 
