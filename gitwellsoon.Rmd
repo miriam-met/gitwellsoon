@@ -26,24 +26,23 @@ Will analyze the data.
 Will assist in all other tasks
 
 # TASK 1. DATA LOADING
-```{r setup, include=FALSE}
+```{r , include=FALSE}
 class_data<-read.csv("region_z.csv")
 ```
 
 # TASK 2. DATA CLEANING
-```{r setup, include=FALSE}
+```{r , include=FALSE}
 ```
 
 # RQ1: Conduct a binomial regression
-# Assess whether individuals with ongoing health issues believe their condition
-# will get worse while waiting for treatment
-```{r setup, include=FALSE}
+# Assess whether individuals with ongoing health issues believe their condition will get worse while waiting for treatment
+```{r , include=FALSE}
 ```
 
 # RQ2: Assess the prevalence of health issues in the cohort (adj for factors)
-```{r setup, include=FALSE}
+```{r , include=FALSE}
 ```
 
 # RQ3: Assess how representative the sample is compared to the population
-```{r setup, include=FALSE}
+```{r , include=FALSE}
 ```
