@@ -50,13 +50,23 @@ B$cohort <- 3
 P$cohort <- 4
 SE$cohort <- 5
 
-common <- intersect(names(A), names(SE))
-merged_data <- rbind(A[, common], B[, common], P[, common], SE[, common])
+
+common <- intersect(names(A), names(P))
+merged_data <- rbind(A[, common], B[, common], P[, common])
+
+# Check number of missing values in each variable
+colSums(is.na(merged_data))
+
+#Based on this, gender and smoker have too many NAs to be used in analysis, so they will be removed, also noticed cohort irrelevant as we already have region
+
+analysis_variables <- c("Age", "Region", "Belief", "SES5", "PH", "MH")
+population_data <- merged_data[, analysis_variables]
 ```
 
 # RQ1: Conduct a binomial regression
 # Assess whether individuals with ongoing health issues believe their condition will get worse while waiting for treatment
 ```{r , include=FALSE}
+
 ```
 
 # RQ2: Assess the prevalence of health issues in the cohort (adj for factors)
