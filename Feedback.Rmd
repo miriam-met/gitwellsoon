@@ -1,0 +1,47 @@
+---
+title: "Feedback for gitwellsoon"
+author: "GGZ"
+date: "2026-12-11"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+# Data Cleaning
+
+- class_data and SE have not been merged, so subsequent analysis on 
+population_data does not have SE data. 
+- It may be better to build the new dataset that combines relevant information from all the individual datasets.
+- Removing gender and smoker based on too many NAs is reasonable.
+
+# Data Analysis
+
+## RQ1
+
+- Why has SES5 been included in the binomial model?
+- Applying the factor simultaneously across all categorical variables is good
+efficient coding.
+
+## RQ2
+
+- Have not adjusted for other factors in calculation of prevalence. 
+- Could calculate prevalence based on each category of mental health, 
+physical health, region etc.
+
+## RQ3
+
+- Did not use POP.RDS dataset, which we think is what should be used for
+population data. 
+- From our understanding, you are comparing the 
+sample with the sample, which does not answer the question of sample 
+representativeness.
+
+# Summary
+
+- Overall very clear to follow, well-structured, well-formatted and easy to 
+run once we matched your column names in your dataset to ours. Especially 
+considering the tight time limit, this was well done.
+- Code was efficient and well-commented.
+- Note the above points for improvement.
