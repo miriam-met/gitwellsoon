@@ -11,14 +11,13 @@ knitr::opts_chunk$set(echo = TRUE)
 
 ## R Markdown
 
-hi lovely team
-<<<<<<< HEAD
+Analysis Plan:
 
-sup gang
-=======
-are you doing well this lovely morning
+Miriam- Github Guru
+Will complete pushes and pulls, knit, and make sure the rmarkdown document is organized. Will assist in all other tasks.
 
->>>>>>> acbc9f71db8e33d9d2fc7a2b71e3b528f0de1c2c
+Jonty- Coding Craftsman
+Will carry out primary analysis. Will assist in all other tasks.
 
-this is jonty and i am back on track!
-
+Jamal- Analysis Ace
+Will analyze the data. Will assist in all other tasks
