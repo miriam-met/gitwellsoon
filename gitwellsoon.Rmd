@@ -32,9 +32,8 @@ TIMING PLAN
 5 mins: Buffer Time
 
 # TASK 1. DATA LOADING
-```{r , include=FALSE}
+```{r , include=TRUE}
 class_data<-read.csv("region_z.csv")
-install.packages("readxl")
 library(readxl)
 A<-read_xlsx("A.xlsx")
 B<-read_xlsx("B.xlsx")
@@ -43,7 +42,7 @@ SE<-read_xlsx("SouthEast.xlsx")
 ```
 
 # TASK 2. DATA CLEANING
-```{r , include=FALSE}
+```{r , include=TRUE}
 class_data$cohort <- 1
 A$cohort <- 2
 B$cohort <- 3
@@ -71,7 +70,7 @@ population_data[population_data == "No"] <- "N"
 
 # RQ1: Conduct a binomial regression
 # Assess whether individuals with ongoing health issues believe their condition will get worse while waiting for treatment
-```{r , include=FALSE}
+```{r , include=TRUE}
 
 
 fac <- c("Belief", "Region", "PH", "MH", "SES5")
@@ -83,10 +82,37 @@ summary(model)
 
 ```
 
+Mental Health Yes is only significant
+
 # RQ2: Assess the prevalence of health issues in the cohort (adj for factors)
-```{r , include=FALSE}
+```{r , include=TRUE}
+#MH prevalence
+MHY <- sum(population_data$MH == "Y")
+MHN <- sum(population_data$MH == "N")
+PrevMH <- MHY/(MHY+MHN)
+
+#PH prevalence
+PHY <- sum(population_data$PH == "Y")
+PHN <- sum(population_data$PH == "N")
+PrevPH <- PHY/(PHY+PHN)
 ```
 
+Total Prevalence of physical health issues is 0.1746
+Total Prevalence of mental health issues is 0.3730
+
 # RQ3: Assess how representative the sample is compared to the population
-```{r , include=FALSE}
+```{r , include=TRUE}
+#Compare prevalence in class data and total
+Class_data_mentalY <- sum(class_data$Mental == "Yes")
+Class_data_mentalN <- sum(class_data$Mental == "No")
+PrevClassMH <- Class_data_mentalY/(Class_data_mentalY+Class_data_mentalN)
+print(PrevClassMH)
+
+Class_data_physicalY <- sum(class_data$Physical == "Yes")
+Class_data_physicalN <- sum(class_data$Physical == "No")
+PrevClassPH <- Class_data_physicalY/(Class_data_physicalY+Class_data_physicalN)
+print(PrevClassPH)
 ```
+
+Class Prevalence of physical health issues is 0.1667
+Class Prevalence of mental health issues is 0.3056
