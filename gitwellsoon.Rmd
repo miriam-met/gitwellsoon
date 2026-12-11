@@ -44,6 +44,14 @@ SE<-read_xlsx("SouthEast.xlsx")
 
 # TASK 2. DATA CLEANING
 ```{r , include=FALSE}
+class_data$cohort <- 1
+A$cohort <- 2
+B$cohort <- 3
+P$cohort <- 4
+SE$cohort <- 5
+
+common <- intersect(names(A), names(SE))
+merged_data <- rbind(A[, common], B[, common], P[, common], SE[, common])
 ```
 
 # RQ1: Conduct a binomial regression
