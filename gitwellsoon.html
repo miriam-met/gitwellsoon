@@ -359,14 +359,120 @@ display: none;
 
 <div id="r-markdown" class="section level2">
 <h2>R Markdown</h2>
-<p>hi lovely team &lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD</p>
+<p>Analysis Plan:</p>
+<p>Miriam- Github Guru RQ3 Will assist in all other tasks.</p>
+<p>Jonty- Coding Craftsman RQ1 Will assist in all other tasks.</p>
+<p>Jamal- Analysis Ace RQ2 Will assist in all other tasks</p>
+<p>TIMING PLAN 20 mins: Data Loading and Cleaning 20 mins: Parallel
+Working 15 mins: Collate and Knit 5 mins: Buffer Time</p>
 </div>
-<div id="sup-gang" class="section level1">
-<h1>sup gang</h1>
-<p>are you doing well this lovely morning</p>
-<p>hi i’m sexy &gt;&gt;&gt;&gt;&gt;&gt;&gt;
-acbc9f71db8e33d9d2fc7a2b71e3b528f0de1c2c</p>
-<p>this is jonty and i am back on track!</p>
+<div id="task-1.-data-loading" class="section level1">
+<h1>TASK 1. DATA LOADING</h1>
+<pre class="r"><code>class_data&lt;-read.csv(&quot;region_z.csv&quot;)
+library(readxl)</code></pre>
+<pre><code>## Warning: package &#39;readxl&#39; was built under R version 4.5.2</code></pre>
+<pre class="r"><code>A&lt;-read_xlsx(&quot;A.xlsx&quot;)
+B&lt;-read_xlsx(&quot;B.xlsx&quot;)
+P&lt;-read_xlsx(&quot;P.xlsx&quot;)
+SE&lt;-read_xlsx(&quot;SouthEast.xlsx&quot;)</code></pre>
+</div>
+<div id="task-2.-data-cleaning" class="section level1">
+<h1>TASK 2. DATA CLEANING</h1>
+<pre class="r"><code>class_data$cohort &lt;- 1
+A$cohort &lt;- 2
+B$cohort &lt;- 3
+P$cohort &lt;- 4
+SE$cohort &lt;- 5
+
+
+common &lt;- intersect(names(A), names(P))
+merged_data &lt;- rbind(A[, common], B[, common], P[, common])
+
+# Check number of missing values in each variable
+colSums(is.na(merged_data))</code></pre>
+<pre><code>##    Age Region     PH     MH Smoker Belief   SES5 Gender cohort 
+##      0      0      0      0     25      0     17     58      0</code></pre>
+<pre class="r"><code>#Based on this, gender and smoker have too many NAs to be used in analysis, so they will be removed, also noticed cohort irrelevant as we already have region
+
+analysis_variables &lt;- c(&quot;Age&quot;, &quot;Region&quot;, &quot;Belief&quot;, &quot;SES5&quot;, &quot;PH&quot;, &quot;MH&quot;)
+population_data &lt;- merged_data[, analysis_variables]
+
+
+population_data[population_data == &quot;Yes&quot;] &lt;- &quot;Y&quot;
+population_data[population_data == &quot;No&quot;] &lt;- &quot;N&quot;</code></pre>
+</div>
+<div id="rq1-conduct-a-binomial-regression" class="section level1">
+<h1>RQ1: Conduct a binomial regression</h1>
+</div>
+<div id="assess-whether-individuals-with-ongoing-health-issues-believe-their-condition-will-get-worse-while-waiting-for-treatment" class="section level1">
+<h1>Assess whether individuals with ongoing health issues believe their
+condition will get worse while waiting for treatment</h1>
+<pre class="r"><code>fac &lt;- c(&quot;Belief&quot;, &quot;Region&quot;, &quot;PH&quot;, &quot;MH&quot;, &quot;SES5&quot;)
+population_data[fac] &lt;- lapply(population_data[fac], factor)
+
+
+model &lt;- glm(Belief ~ PH + MH + Region + SES5, family = &quot;binomial&quot;, data = population_data)
+summary(model)</code></pre>
+<pre><code>## 
+## Call:
+## glm(formula = Belief ~ PH + MH + Region + SES5, family = &quot;binomial&quot;, 
+##     data = population_data)
+## 
+## Coefficients:
+##             Estimate Std. Error z value Pr(&gt;|z|)  
+## (Intercept) -0.21941    0.51243  -0.428   0.6685  
+## PHY          0.22797    0.57269   0.398   0.6906  
+## MHY         -1.18806    0.51629  -2.301   0.0214 *
+## RegionB      0.12258    0.52727   0.232   0.8162  
+## RegionP     -0.58565    0.61393  -0.954   0.3401  
+## SES5L2      -0.36655    0.64664  -0.567   0.5708  
+## SES5L3      -1.68758    0.89541  -1.885   0.0595 .
+## SES5L4       0.42027    0.68141   0.617   0.5374  
+## SES5L5      -0.02433    0.68247  -0.036   0.9716  
+## ---
+## Signif. codes:  0 &#39;***&#39; 0.001 &#39;**&#39; 0.01 &#39;*&#39; 0.05 &#39;.&#39; 0.1 &#39; &#39; 1
+## 
+## (Dispersion parameter for binomial family taken to be 1)
+## 
+##     Null deviance: 133.67  on 108  degrees of freedom
+## Residual deviance: 121.25  on 100  degrees of freedom
+##   (17 observations deleted due to missingness)
+## AIC: 139.25
+## 
+## Number of Fisher Scoring iterations: 4</code></pre>
+<p>Mental Health Yes is only significant</p>
+</div>
+<div id="rq2-assess-the-prevalence-of-health-issues-in-the-cohort-adj-for-factors" class="section level1">
+<h1>RQ2: Assess the prevalence of health issues in the cohort (adj for
+factors)</h1>
+<pre class="r"><code>#MH prevalence
+MHY &lt;- sum(population_data$MH == &quot;Y&quot;)
+MHN &lt;- sum(population_data$MH == &quot;N&quot;)
+PrevMH &lt;- MHY/(MHY+MHN)
+
+#PH prevalence
+PHY &lt;- sum(population_data$PH == &quot;Y&quot;)
+PHN &lt;- sum(population_data$PH == &quot;N&quot;)
+PrevPH &lt;- PHY/(PHY+PHN)</code></pre>
+<p>Total Prevalence of physical health issues is 0.1746 Total Prevalence
+of mental health issues is 0.3730</p>
+</div>
+<div id="rq3-assess-how-representative-the-sample-is-compared-to-the-population" class="section level1">
+<h1>RQ3: Assess how representative the sample is compared to the
+population</h1>
+<pre class="r"><code>#Compare prevalence in class data and total
+Class_data_mentalY &lt;- sum(class_data$Mental == &quot;Yes&quot;)
+Class_data_mentalN &lt;- sum(class_data$Mental == &quot;No&quot;)
+PrevClassMH &lt;- Class_data_mentalY/(Class_data_mentalY+Class_data_mentalN)
+print(PrevClassMH)</code></pre>
+<pre><code>## [1] 0.3055556</code></pre>
+<pre class="r"><code>Class_data_physicalY &lt;- sum(class_data$Physical == &quot;Yes&quot;)
+Class_data_physicalN &lt;- sum(class_data$Physical == &quot;No&quot;)
+PrevClassPH &lt;- Class_data_physicalY/(Class_data_physicalY+Class_data_physicalN)
+print(PrevClassPH)</code></pre>
+<pre><code>## [1] 0.1666667</code></pre>
+<p>Class Prevalence of physical health issues is 0.1667 Class Prevalence
+of mental health issues is 0.3056</p>
 </div>
 
 
