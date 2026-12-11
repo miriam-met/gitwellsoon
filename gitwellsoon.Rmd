@@ -27,7 +27,7 @@ Will assist in all other tasks
 
 # CHUNK 1
 ```{r setup, include=FALSE}
-data<-read.csv("region_z.csv")
+class_data<-read.csv("region_z.csv")
 ```
 
 # CHUNK 2
