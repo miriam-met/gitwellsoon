@@ -25,3 +25,19 @@ getting a few reps in practicing pushing and pulling
 Jamal- Analysis Ace
 Will analyze the data. Will assist in all other tasks
 >>>>>>> 1200c6805eea5f8c868005026bb43d2c710a730b
+
+# CHUNK 1
+```{r setup, include=FALSE}
+```
+
+# CHUNK 2
+```{r setup, include=FALSE}
+```
+
+# CHUNK 3
+```{r setup, include=FALSE}
+```
+
+# CHUNK 4
+```{r setup, include=FALSE}
+```
